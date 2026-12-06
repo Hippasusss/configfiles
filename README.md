@@ -7,7 +7,7 @@ Dotfiles for Neovim, Windows Terminal, VS Code Vim, PowerShell, Oh My Posh and z
 | Path | Platform | Contents |
 | --- | --- | --- |
 | `common/` | both | `init.lua` (Neovim config), `.theme.omp.json` (Oh My Posh theme) |
-| `mac/` | macOS | `install.sh`, `.zshrc`, `configfiles.zsh` |
+| `mac/` | macOS | `install.sh`, `.zshrc`, `.tmux.conf`, `configfiles.zsh` |
 | `windows/` | Windows | `install.ps1`, `_vsvimrc`, `Microsoft.PowerShell_profile.ps1`, `settings.json` |
 
 ## macOS
@@ -20,13 +20,29 @@ Dotfiles for Neovim, Windows Terminal, VS Code Vim, PowerShell, Oh My Posh and z
 
 | Flag | What it does |
 | --- | --- |
-| `--links` | Creates `~/vimfiles/{session,after,back}` and symlinks `common/init.lua`, `common/.theme.omp.json`, `mac/.zshrc`, `mac/configfiles.zsh`. Default when no flag is given. |
-| `--brew` | Installs everything from `install.ps1`'s `$InstallArray` that isn't already present. Formulas: `neovim`, `tree-sitter-cli`, `cmake`, `node`, `python`, `llvm`, `curl`, `git`, `oh-my-posh`, `fzf`, `ripgrep`, `bat`, `opencode`, `fd`, `lazygit`, `zoxide`, `aichat`, `zsh-autosuggestions`. Casks: `godot-mono`, `blender`, `iterm2`, `reaper`. |
+| `--links` | Creates `~/vimfiles/{session,after,back}` and symlinks `common/init.lua`, `common/.theme.omp.json`, `mac/.zshrc`, `mac/.tmux.conf`, `mac/configfiles.zsh`. Default when no flag is given. |
+| `--brew` | Installs everything from `install.ps1`'s `$InstallArray` that isn't already present. Formulas: `neovim`, `tree-sitter-cli`, `cmake`, `node`, `python`, `llvm`, `curl`, `git`, `oh-my-posh`, `fzf`, `ripgrep`, `bat`, `opencode`, `fd`, `lazygit`, `zoxide`, `aichat`, `zsh-autosuggestions`, `tmux`. Casks: `godot-mono`, `blender`, `iterm2`, `reaper`. |
 | `--plugins` | Clones or fast-forwards `easypeasy` and `diyank` in `~/Projects/nvim` (required by `init.lua`). |
 | `--nvim` | Runs `vim.pack.update()` and installs the Treesitter parsers. |
 | `--all` | All of the above, in that order. |
 
 `.zshrc` is symlinked too, so shell startup is versioned: it sets `PATH` and sources `~/.config/configfiles.zsh` (oh-my-posh, zoxide, aliases, `ff`/`fff`, tab completion, autosuggestions).
+
+### tmux
+
+`mac/.tmux.conf` is symlinked to `~/.tmux.conf`. The `Ctrl+b` prefix and tmux's stock bindings are kept; the keys below work without a prefix.
+
+| Key | Action |
+| --- | --- |
+| `Alt+h` / `Alt+l` | Previous / next window (tab) |
+| `Alt+n` | New window (tab), in the current directory |
+| `Alt+q` | Kill window (tab) |
+| `Alt+Shift+H` / `Alt+Shift+L` | Pane left / right |
+| `Alt+j` / `Alt+k` | Pane down / up |
+| `Alt+v` / `Alt+s` | Split side by side / stacked, in the current directory |
+| `Ctrl+b r` | Reload the config |
+
+The Option/Alt keys only reach tmux when the terminal sends them as Meta: iTerm2 → Settings → Profiles → Keys → Left Option Key → `Esc+`, or macOS Terminal → "Use Option as Meta key".
 
 `windows/settings.json` is Windows Terminal configuration and is not used on macOS. `windows/_vsvimrc` and `windows/Microsoft.PowerShell_profile.ps1` are only linked on machines running VS Code Vim or `pwsh`.
 

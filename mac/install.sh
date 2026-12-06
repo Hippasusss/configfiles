@@ -9,6 +9,7 @@
 #   common/init.lua        -> ~/.config/nvim/init.lua
 #   common/.theme.omp.json -> ~/.theme.omp.json
 #   mac/.zshrc             -> ~/.zshrc
+#   mac/.tmux.conf         -> ~/.tmux.conf
 #   mac/configfiles.zsh    -> ~/.config/configfiles.zsh
 #   ~/vimfiles/{session,after,back} are created so init.lua's Windows layout works here
 #
@@ -32,7 +33,7 @@ ZSH_SOURCE="$CONFIG_HOME/configfiles.zsh"
 # Microsoft.PowerShell (unused on this machine) and Microsoft.VisualStudio.Community.
 BREW_FORMULAS=(
     neovim tree-sitter-cli cmake node python llvm curl git
-    oh-my-posh fzf ripgrep bat opencode fd lazygit zoxide aichat zsh-autosuggestions
+    oh-my-posh fzf ripgrep bat opencode fd lazygit zoxide aichat zsh-autosuggestions tmux
 )
 BREW_CASKS=( godot-mono blender iterm2 reaper )
 
@@ -129,6 +130,7 @@ do_links() {
     link_file "$REPO_ROOT/common/init.lua"        "$CONFIG_HOME/nvim/init.lua"
     link_file "$REPO_ROOT/common/.theme.omp.json" "$HOME/.theme.omp.json"
     link_file "$SCRIPT_DIR/.zshrc"                "$HOME/.zshrc"
+    link_file "$SCRIPT_DIR/.tmux.conf"            "$HOME/.tmux.conf"
     link_file "$SCRIPT_DIR/configfiles.zsh"       "$ZSH_SOURCE"
 }
 
