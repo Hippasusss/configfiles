@@ -20,7 +20,7 @@ Dotfiles for Neovim, Windows Terminal, VS Code Vim, PowerShell, Oh My Posh and z
 
 | Flag | What it does |
 | --- | --- |
-| `--links` | Creates `~/vimfiles/{session,after,back}` and symlinks `common/init.lua`, `common/.theme.omp.json`, `mac/.zshrc`, `mac/.tmux.conf`, `mac/configfiles.zsh`. Default when no flag is given. |
+| `--links` | Creates `~/vimfiles/{session,after,back}` and symlinks `common/init.lua`, `common/.theme.omp.json`, `mac/.zshrc`, `mac/.tmux.conf`, `mac/configfiles.zsh`, plus the DeepSeek balance plugin when `~/Projects/plugins/opencode/deepseekBalance` exists. Default when no flag is given. |
 | `--brew` | Installs everything from `install.ps1`'s `$InstallArray` that isn't already present. Formulas: `neovim`, `tree-sitter-cli`, `cmake`, `node`, `python`, `llvm`, `curl`, `git`, `oh-my-posh`, `fzf`, `ripgrep`, `bat`, `opencode`, `fd`, `lazygit`, `zoxide`, `aichat`, `zsh-autosuggestions`, `tmux`. Casks: `godot-mono`, `blender`, `iterm2`, `reaper`. |
 | `--plugins` | Clones or fast-forwards `easypeasy` and `diyank` in `~/Projects/nvim` (required by `init.lua`). |
 | `--nvim` | Runs `vim.pack.update()` and installs the Treesitter parsers. |
@@ -44,6 +44,10 @@ Dotfiles for Neovim, Windows Terminal, VS Code Vim, PowerShell, Oh My Posh and z
 
 The Option/Alt keys only reach tmux when the terminal sends them as Meta: iTerm2 → Settings → Profiles → Keys → Left Option Key → `Esc+`, or macOS Terminal → "Use Option as Meta key".
 
+### OpenCode
+
+The sidebar balance plugin lives in its own repo at `~/Projects/plugins/opencode/deepseekBalance` and is symlinked to `~/.config/opencode/plugins/deepseek-balance` by `--links` (skipped with a note when that repo is absent). It adds a `DeepSeek $12.34` row to the session sidebar showing the account balance from `GET /user/balance`; OpenCode's own number is the cost of the current session, while this one is the money left on the account. It fetches on load and after each completed turn (no polling), and shows `--` when the key is missing or the request fails. No `cli.json` entry is required — OpenCode discovers `<global-config>/plugins/<name>/tui.tsx`.
+
 `windows/settings.json` is Windows Terminal configuration and is not used on macOS. `windows/_vsvimrc` and `windows/Microsoft.PowerShell_profile.ps1` are only linked on machines running VS Code Vim or `pwsh`.
 
 ### Windows-to-macOS package mapping
@@ -66,7 +70,7 @@ Everything else keeps its name (`Neovim.Neovim` → `neovim`, `nodejs` → `node
 { "deepseek_api_key": "..." }
 ```
 
-That file is intentionally not managed by this repo.
+That file is intentionally not managed by this repo. The OpenCode sidebar balance plugin prefers the DeepSeek credential stored in OpenCode and only falls back to this file when OpenCode has none.
 
 ## Windows
 

@@ -11,6 +11,8 @@
 #   mac/.zshrc             -> ~/.zshrc
 #   mac/.tmux.conf         -> ~/.tmux.conf
 #   mac/configfiles.zsh    -> ~/.config/configfiles.zsh
+#   ~/Projects/plugins/opencode/deepseekBalance
+#                          -> ~/.config/opencode/plugins/deepseek-balance
 #   ~/vimfiles/{session,after,back} are created so init.lua's Windows layout works here
 #
 # settings.json is skipped: it is Windows Terminal configuration and has no
@@ -25,6 +27,8 @@ CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 VIMFILES="$HOME/vimfiles"
 PROJECTS="$HOME/Projects/nvim"
 ZSH_SOURCE="$CONFIG_HOME/configfiles.zsh"
+OPENCODE_PLUGINS="$CONFIG_HOME/opencode/plugins"
+DEEPSEEK_PLUGIN="$HOME/Projects/plugins/opencode/deepseekBalance"
 
 # Everything install.ps1's $InstallArray installs, mapped to macOS equivalents:
 #   Microsoft.WindowsTerminal -> iterm2
@@ -132,6 +136,13 @@ do_links() {
     link_file "$SCRIPT_DIR/.zshrc"                "$HOME/.zshrc"
     link_file "$SCRIPT_DIR/.tmux.conf"            "$HOME/.tmux.conf"
     link_file "$SCRIPT_DIR/configfiles.zsh"       "$ZSH_SOURCE"
+
+    if [[ -e "$DEEPSEEK_PLUGIN" ]]; then
+        run mkdir -p "$OPENCODE_PLUGINS"
+        link_file "$DEEPSEEK_PLUGIN" "$OPENCODE_PLUGINS/deepseek-balance"
+    else
+        note "skipping deepseek balance plugin: $DEEPSEEK_PLUGIN not found"
+    fi
 }
 
 do_brew() {
