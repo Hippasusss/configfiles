@@ -12,6 +12,7 @@ vim.pack.add({
     "https://github.com/nvim-lualine/lualine.nvim",
     "https://github.com/kdheepak/lazygit.nvim",
     "https://github.com/gennaro-tedesco/nvim-possession",
+    "https://github.com/hat0uma/csvview.nvim",
     "https://github.com/sphamba/smear-cursor.nvim",
     "https://github.com/arborist-ts/arborist.nvim", "https://github.com/nvim-treesitter/nvim-treesitter"
 }, {confirm = false})
