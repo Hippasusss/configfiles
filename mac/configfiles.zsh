@@ -17,6 +17,25 @@ fi
 command -v aichat >/dev/null 2>&1 && alias ai='aichat'
 command -v lazygit >/dev/null 2>&1 && alias lz='lazygit'
 
+# opencode: resume the last session in this directory by default; --continue
+# falls back to a new session when the directory has none. Subcommands and
+# help/version print their own output and pass through unchanged.
+if command -v opencode >/dev/null 2>&1; then
+    opencode() {
+        case "${1:-}" in
+            "")
+                command opencode --continue
+                ;;
+            upgrade|update|uninstall|acp|api|auth|debug|mcp|models|pair|plugin|reload|run|serve|service|session|stats|machine|mini|-h|--help|-v|--version|--wizard|--completions)
+                command opencode "$@"
+                ;;
+            *)
+                command opencode --continue "$@"
+                ;;
+        esac
+    }
+fi
+
 # ff [path]: pick a directory with fd + fzf and cd into it
 ff() {
     local base selection

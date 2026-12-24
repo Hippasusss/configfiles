@@ -49,6 +49,8 @@ The Option/Alt keys only reach tmux when the terminal sends them as Meta: iTerm2
 
 The sidebar balance plugin lives in its own repo at `~/Projects/plugins/opencode/deepseekBalance` and is symlinked to `~/.config/opencode/plugins/deepseek-balance` by `--links` (skipped with a note when that repo is absent). It adds a `DeepSeek $12.34` row to the session sidebar showing the account balance from `GET /user/balance`; OpenCode's own number is the cost of the current session, while this one is the money left on the account. It fetches on load and after each completed turn (no polling), and shows `--` when the key is missing or the request fails. No `cli.json` entry is required — OpenCode discovers `<global-config>/plugins/<name>/tui.tsx`.
 
+`mac/configfiles.zsh` defines an `opencode` shell function so bare `opencode` (or `opencode <dir>`) resumes the most recently active session in that directory with `--continue`, falling back to a new session when there is none. Subcommands such as `opencode run`, `opencode session`, `opencode mcp` and `--help`/`--version` pass through unchanged.
+
 `windows/settings.json` is Windows Terminal configuration and is not used on macOS. `windows/_vsvimrc` and `windows/Microsoft.PowerShell_profile.ps1` are only linked on machines running VS Code Vim or `pwsh`.
 
 ### Windows-to-macOS package mapping
