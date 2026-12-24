@@ -40,6 +40,7 @@ Dotfiles for Neovim, Windows Terminal, VS Code Vim, PowerShell, Oh My Posh and z
 | `Alt+Shift+H` / `Alt+Shift+L` | Pane left / right |
 | `Alt+j` / `Alt+k` | Pane down / up |
 | `Alt+v` / `Alt+s` | Split side by side / stacked, in the current directory |
+| `Alt+b` | Toggle the status bar |
 | `Ctrl+b r` | Reload the config |
 
 The Option/Alt keys only reach tmux when the terminal sends them as Meta: iTerm2 → Settings → Profiles → Keys → Left Option Key → `Esc+`, or macOS Terminal → "Use Option as Meta key".
