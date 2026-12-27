@@ -37,7 +37,8 @@ DEEPSEEK_PLUGIN="$HOME/Projects/plugins/opencode/deepseekBalance"
 # Microsoft.PowerShell (unused on this machine) and Microsoft.VisualStudio.Community.
 BREW_FORMULAS=(
     neovim tree-sitter-cli cmake node python llvm curl git
-    oh-my-posh fzf ripgrep bat opencode fd lazygit zoxide aichat zsh-autosuggestions tmux
+    oh-my-posh fzf ripgrep bat opencode fd lazygit zoxide aichat zsh-autosuggestions
+    zsh-completions zsh-syntax-highlighting tmux
 )
 BREW_CASKS=( godot-mono blender iterm2 reaper )
 

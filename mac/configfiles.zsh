@@ -67,23 +67,96 @@ fff() {
     fi
 }
 
-# Tab completion: complete on Tab, cycle matches on repeated Tab
+# History: large, deduplicated and shared across terminals. Feeds Ctrl+R
+# history search and inline autosuggestions.
+HISTFILE="${HISTFILE:-$HOME/.zsh_history}"
+HISTSIZE=100000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+# Tab completion: complete on Tab, cycle matches on repeated Tab.
+# Homebrew completions live outside the system fpath, so add them first.
+if command -v brew >/dev/null 2>&1; then
+    for _dir in "$(brew --prefix)/share/zsh/site-functions" "$(brew --prefix)/share/zsh-completions"; do
+        [[ -d "$_dir" ]] && fpath=("$_dir" $fpath)
+    done
+    unset _dir
+fi
 autoload -Uz compinit && compinit
 setopt menu_complete
+
+# Completion menu: arrow-key navigable, case- and separator-insensitive,
+# coloured entries with descriptions.
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
 
 # Vi mode, matching PSReadLine's EditMode Vi
 bindkey -v
 bindkey '^[[A' history-search-backward
 bindkey '^[[B' history-search-forward
 
-# Fish-style autosuggestions
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Fuzzy finding with fzf. fd supplies the file and directory lists:
+#   Ctrl+T   fuzzy file search, inserts the selected path
+#   Alt+C    fuzzy directory search, cd into the selected directory
+#   Ctrl+R   fuzzy history search
+#   **<Tab>  fuzzy completion, e.g. nvim **<Tab>, cd **<Tab>, ls **<Tab>
+if command -v fzf >/dev/null 2>&1; then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+    export FZF_DEFAULT_OPTS='--height=60% --layout=reverse --border --info=inline'
+    _fzf_shell="$(brew --prefix fzf 2>/dev/null)/shell"
+    [[ -r "$_fzf_shell/completion.zsh" ]] && source "$_fzf_shell/completion.zsh"
+    [[ -r "$_fzf_shell/key-bindings.zsh" ]] && source "$_fzf_shell/key-bindings.zsh"
+    unset _fzf_shell
+fi
 
-# Tab accepts the inline suggestion when one is showing, otherwise completes.
-# Name starts with "_" so zsh-autosuggestions does not wrap the widget and
-# clear POSTDISPLAY before it runs.
-_tab-complete() { if [[ -n "$POSTDISPLAY" && "$CURSOR" -eq "$#BUFFER" ]]; then zle autosuggest-accept; else zle expand-or-complete; fi }
+# Fish-style autosuggestions
+if [[ -r "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
+
+# cd and ls complete from the filesystem only: no inline history hints and
+# Tab never accepts a history suggestion for them.
+_is_file_command() {
+    local line="${BUFFER#"${BUFFER%%[![:space:]]*}"}"
+    [[ "$line" == cd || "$line" == ls || "$line" == cd[[:space:]]* || "$line" == ls[[:space:]]* ]]
+}
+
+# Suppress the grey inline history hint while the command line is cd or ls.
+if (( $+functions[_zsh_autosuggest_suggest] )) && (( ! $+functions[_zsh_autosuggest_suggest_orig] )); then
+    functions[_zsh_autosuggest_suggest_orig]="$functions[_zsh_autosuggest_suggest]"
+    _zsh_autosuggest_suggest() {
+        if _is_file_command; then
+            POSTDISPLAY=
+            return 0
+        fi
+        _zsh_autosuggest_suggest_orig "$@"
+    }
+fi
+
+# Tab: for cd/ls always use completion (fzf for **<Tab>, otherwise the
+# filesystem menu). For other commands accept the inline suggestion when one
+# is showing, otherwise complete. Name starts with "_" so zsh-autosuggestions
+# does not wrap the widget and clear POSTDISPLAY before it runs.
+_tab-complete() {
+    if ! _is_file_command && [[ -n "$POSTDISPLAY" && "$CURSOR" -eq "$#BUFFER" ]]; then
+        zle autosuggest-accept
+    elif (( $+widgets[fzf-completion] )); then
+        zle fzf-completion
+    else
+        zle expand-or-complete
+    fi
+}
 zle -N _tab-complete && bindkey -M viins '^I' _tab-complete
 
 # Shift+Tab cycles the completion menu backwards
 bindkey -M viins '^[[Z' reverse-menu-complete
+
+# Syntax highlighting goes last, after autosuggestions and widget setup
+if [[ -r "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+    source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
